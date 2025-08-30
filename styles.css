@@ -1,0 +1,263 @@
+/*=============================
+   Fonts: Acumin Pro (body, UI), 
+   United Sans (headlines, emphasis),
+   Source Serif Pro (long text)
+============================= */
+
+/* Base styling */
+html, body {
+  margin: 0;
+  height: 100%; 
+}
+
+body {
+  font-family: "Acumin Pro", Arial, sans-serif;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%; 
+  background-color: #f8f8f8;
+}
+
+/* Header */
+header {
+  background-color: #CEB888;
+  color: black;
+  text-align: center;
+  padding: 16px; 
+}
+
+header h1 {
+  margin: 0;
+  font-family: "United Sans", Impact, sans-serif;
+  font-size: 40px; 
+}
+
+header p {
+  margin: 4px 0 0; 
+  font-family: "Source Serif Pro", Georgia, serif;
+  font-size: 18px; 
+}
+
+/* Navigation */
+#navContainer {
+  background-color: black;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 8px; 
+}
+
+nav li {
+  margin-right: 16px; 
+}
+
+nav a {
+  color: #CEB888;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 12px; 
+  border-radius: 5px;
+  transition: all 0.3s ease; 
+}
+
+nav a:hover {
+  background-color: #CEB888;  
+  color: black;               
+  text-decoration: none;
+}
+
+#purduepete1 {
+  width: 50px;
+  height: auto;
+  border-radius: 50%;
+}
+
+/* Main layout */
+main {
+  display: flex;        
+  flex: 1;              
+  gap: 16px; 
+  padding: 16px; 
+  box-sizing: border-box;
+}
+
+/* Sidebar / aside */
+aside {
+  flex: 0 0 350px;     
+  background: #eee;
+  padding: 16px; 
+  border-radius: 8px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;        
+  overflow-y: auto;     
+}
+
+/* Handbook inside aside */
+#handbook {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 16px; 
+  border-radius: 8px;
+}
+
+/* Tooltip container */
+.tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 180px;
+  background-color: #555;
+  color: #fff;
+  text-align: center;
+  padding: 6px;
+  border-radius: 6px;
+  position: absolute;
+  z-index: 1000;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+}
+
+.tooltip .tooltiptext::after {
+  display: none; 
+}
+
+/* Handbook images */
+#handbook .tooltip img {
+  width: 150px;  
+  height: auto;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+/* Slideshow container */
+.slideshow-container {
+  position: relative;
+  width: 100%;      
+  max-width: 100%;  
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px; 
+}
+
+/* Slides */
+.mySlides {
+  display: none;
+}
+
+.mySlides img {
+  width: 100%;       
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* Next & Prev buttons */
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 12px;
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+  transition: 0.3s;
+  user-select: none;
+  background-color: rgba(0,0,0,0.3);
+  border-radius: 50%;
+}
+
+.prev {
+  left: 10px;
+}
+
+.next {
+  right: 10px;
+}
+
+.prev:hover, .next:hover {
+  background-color: rgba(0,0,0,0.6);
+}
+
+/* Dots */
+.dot {
+  cursor: pointer;
+  height: 12px;
+  width: 12px;
+  margin: 0 3px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.4s;
+}
+
+.active, .dot:hover {
+  background-color: #717171;
+}
+
+/* Fade effect */
+.fade {
+  animation-name: fade;
+  animation-duration: 1s;
+}
+
+@keyframes fade {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+/* Section / main content */
+section {
+  flex: 1;               
+  padding: 16px; 
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+/* Footer */
+footer {
+  background-color: black;
+  color: #CEB888;
+  text-align: center;
+  padding: 12px; 
+}
+
+/* Submit Button */
+.submitButton {
+    background-color: #cfb991;    
+    color: #000000;                    
+    border: none;                   
+    padding: 12px 24px;     
+    font-size: 16px;            
+    border-radius: 5px;             
+    cursor: pointer;
+    transition: all 0.3s ease;            
+}
+
+.submitButton:hover {
+    background-color: #000000;
+    color: #cfb991;    
+}

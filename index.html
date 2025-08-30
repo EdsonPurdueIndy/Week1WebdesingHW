@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Purdue</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<script>
+// Show slides function (CoPilot was used to do this part)
+let slideIndex = 0;
+let slideTimer;
+
+// Show slides function
+function showSlides() {
+  const slides = document.getElementsByClassName("mySlides");
+  const dots = document.getElementsByClassName("dot");
+
+  // Hide all slides
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+
+  slideIndex++;
+  if (slideIndex > slides.length) { slideIndex = 1 }
+
+  slides[slideIndex - 1].style.display = "block";
+
+  // Update dots
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+  dots[slideIndex - 1].className += " active";
+
+  slideTimer = setTimeout(showSlides, 4000); // Auto change every 4s
+}
+
+// Manual navigation
+function plusSlides(n) {
+  clearTimeout(slideTimer);
+  slideIndex += n - 1;
+  showSlides();
+}
+
+function currentSlide(n) {
+  clearTimeout(slideTimer);
+  slideIndex = n - 1;
+  showSlides();
+}
+
+// Initialize slideshow after DOM is loaded
+document.addEventListener("DOMContentLoaded", function() {
+  showSlides();
+});
+
+</script>
+
+<body>
+
+  <header>
+    <h1>Boiler Up! 🚂</h1>
+    <p>Celebrating Purdue's Old Gold and Black</p>
+  </header>
+
+  <div id="navContainer">
+    <nav>
+      <ul>
+        <li><img src="purduepete1.jpg" id="purduepete1" alt="Purdue Pete"></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="request.html">Request</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+   <aside>
+  <div class="slideshow-container">
+
+    <!-- Slides -->
+    <div class="mySlides fade">
+      <img src="purdue1.jpg" alt="Purdue1">
+    </div>
+
+    <div class="mySlides fade">
+      <img src="purdue2.jpg" alt="Purdue2">
+    </div>
+
+    <div class="mySlides fade">
+      <img src="purdue3.jpg" alt="Purdue3">
+    </div>
+
+    <!-- Next/prev buttons -->
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+  </div>
+
+  <!-- Dots -->
+  <div style="text-align:center; margin-top: 10px;">
+    <span class="dot" onclick="currentSlide(1)"></span>
+    <span class="dot" onclick="currentSlide(2)"></span>
+    <span class="dot" onclick="currentSlide(3)"></span>
+  </div>
+</aside>
+
+
+    <section>
+      <h2>Welcome to the Purdue Fan Page</h2>
+      <p>
+        Welcome to Purdue University! Our campus is a place where learning, innovation, and community come together.
+         Students can take excellent classes, join research projects, and explore many clubs and activities. 
+         Life at Purdue is full of opportunities to grow, meet new people, and make lasting memories. 
+         We are proud of our Gold and Black spirit, and every student is part of a supportive and exciting community. 
+         Whether you are here to study, try something new, or make friends, Purdue is the perfect place to start your journey and reach your goals.
+      </p>
+
+      <h3>Traditions</h3>
+      <ul>
+        <li>The Boilermaker Special (our official mascot locomotive!)</li>
+        <li>Purdue Pete, our iconic spirit leader</li>
+        <li>Shouting “Boiler Up!” at games</li>
+      </ul>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Purdue University Indianapolis | Boiler Up!</p>
+  </footer>
+
+</body>
+</html>

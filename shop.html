@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Purdue</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<script>
+// Show slides function (CoPilot was used to do this part)
+let slideIndex = 0;
+let slideTimer;
+
+function showSlides() {
+  const slides = document.getElementsByClassName("mySlides");
+  const dots = document.getElementsByClassName("dot");
+
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+
+  slideIndex++;
+  if (slideIndex > slides.length) { slideIndex = 1 }
+
+  slides[slideIndex - 1].style.display = "block";
+
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+  dots[slideIndex - 1].className += " active";
+
+  slideTimer = setTimeout(showSlides, 4000); 
+}
+
+function plusSlides(n) {
+  clearTimeout(slideTimer);
+  slideIndex += n - 1;
+  showSlides();
+}
+
+function currentSlide(n) {
+  clearTimeout(slideTimer);
+  slideIndex = n - 1;
+  showSlides();
+}
+
+
+document.addEventListener("DOMContentLoaded", function() {
+  showSlides();
+});
+</script>
+
+<body>
+
+  <header>
+    <h1>Boiler Up! 🚂</h1>
+    <p>Celebrating Purdue's Old Gold and Black</p>
+  </header>
+
+  <div id="navContainer">
+    <nav>
+      <ul>
+        <li><img src="purduepete1.jpg" id="purduepete1" alt="Purdue Pete"></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="request.html">Request</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+    <!--Responsive section-->
+    <aside>
+  <div class="slideshow-container">
+
+    <!-- Slides -->
+    <div class="mySlides fade">
+      <img src="purdueshop1.jpg" alt="purdueshop1">
+    </div>
+
+    <div class="mySlides fade">
+      <img src="purdueshop2.jpg" alt="purdueshop2">
+    </div>
+
+    <div class="mySlides fade">
+      <img src="purdueshop3.jpg" alt="purdueshop3">
+    </div>
+
+    <!-- Next/prev buttons -->
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+  </div>
+
+  <!-- Dots -->
+  <div style="text-align:center; margin-top: 10px;">
+    <span class="dot" onclick="currentSlide(1)"></span>
+    <span class="dot" onclick="currentSlide(2)"></span>
+    <span class="dot" onclick="currentSlide(3)"></span>
+  </div>
+</aside>
+
+    <section>
+      <h2>Purdue Merchandise</h2>
+      <p>
+        Show your Boilermaker pride with official Purdue merchandise! 
+        From classic black and gold apparel to game-day gear, fans can find t-shirts, hoodies, hats, and jerseys that showcase their school spirit. 
+        Beyond clothing, Purdue offers accessories like mugs, flags, decals, and more to bring Boilermaker pride into everyday life. 
+        Whether you're cheering in Ross-Ade Stadium or representing Purdue on campus, there's something for every fan to celebrate the tradition and spirit of Purdue University.
+      </p>
+
+    
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Purdue University Indianapolis | Boiler Up!</p>
+  </footer>
+
+</body>
+</html>
